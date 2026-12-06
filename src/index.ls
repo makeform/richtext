@@ -871,6 +871,11 @@ mod = ({root, manager, ctx, data, parent, t}) ->
   # local save doesn't check status, so a draft can still be saved while uploading.
   validate: -> if (@mod.child or {}).uploading => ["image-uploading"] else []
   content: (v) -> v or {json: {}, text: ""}
+  # export as plain text: images can't be shown in a cell; paragraphs are kept as line breaks.
+  export: ->
+    v = @value!
+    text = if typeof(v) == \string => v else (v and v.text) or ''
+    [{uid: "", path: [], sort-key: [], value: text.replace(/\n+$/, '')}]
   adapt: (opt) ->
     @mod.child._upload = opt.upload
     @render!

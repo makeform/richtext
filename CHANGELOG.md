@@ -1,5 +1,11 @@
 # Change Logs
 
+## v0.7.1
+
+ - `export`: plain text instead of the whole value object
+ - upgrade `@plotdb/srcbuild` and `fedep` ( npm audit: no high / critical left )
+
+
 ## v0.7.0
 
  - features:
